@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare+ | Health & Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-icon">💊</span>
+        <div>
+          <h1 data-i18n="appTitle">MediCare+</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Health & Medicine Reminder</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <span id="liveClock" class="clock-badge">00:00:00</span>
+        <button id="testAlarmBtn" class="btn btn-outline" data-i18n="testAlarm">🔔 Test Alert</button>
+        <button id="langToggleBtn" class="btn btn-secondary">हिंदी / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container main-grid">
+
+    <!-- Left Column: Dashboard & Schedule -->
+    <section class="left-panel">
+
+      <!-- Progress Card -->
+      <div class="card progress-card">
+        <div class="progress-header">
+          <div>
+            <h2 data-i18n="todayProgress">Today's Medicine Progress</h2>
+            <p id="todayDate" class="muted-text"></p>
+          </div>
+          <span id="progressPercent" class="badge-large">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <p id="progressSummary" class="summary-text">0 of 0 doses taken today</p>
+      </div>
+
+      <!-- Add Medicine Form -->
+      <div class="card">
+        <h2 data-i18n="addMedicineTitle">➕ Add New Medicine</h2>
+        <form id="medicineForm" class="med-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="medName">Medicine Name *</label>
+              <input type="text" id="medName" placeholder="e.g., Paracetamol 500mg" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="dosage">Dosage *</label>
+              <input type="text" id="medDosage" placeholder="e.g., 1 Tablet / 5ml" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="timeSlot">Time of Day</label>
+              <select id="medSlot">
+                <option value="Morning">🌅 Morning</option>
+                <option value="Afternoon">☀️ Afternoon</option>
+                <option value="Evening">🌇 Evening</option>
+                <option value="Night">🌙 Night</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="exactTime">Reminder Time *</label>
+              <input type="time" id="medTime" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="mealInstruction">Meal Instruction</label>
+              <select id="medMeal">
+                <option value="After Meal">After Meal</option>
+                <option value="Before Meal">Before Meal</option>
+                <option value="With Meal">With Meal</option>
+                <option value="Empty Stomach">Empty Stomach</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="stockCount">Total Pills in Stock</label>
+              <input type="number" id="medStock" min="1" value="15" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="notes">Notes (Optional)</label>
+            <input type="text" id="medNotes" placeholder="e.g., Drink warm water" />
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width" data-i18n="saveMedBtn">Save Reminder</button>
+        </form>
+      </div>
+
+      <!-- Today's Medicine Schedule -->
+      <div class="card">
+        <div class="section-header">
+          <h2 data-i18n="scheduleTitle">📋 Today's Schedule</h2>
+          <button id="resetTodayBtn" class="btn btn-small btn-outline" data-i18n="resetDay">Reset Today</button>
+        </div>
+        <div id="medicineList" class="medicine-list">
+          <!-- Medicine cards will be injected here -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Water Tracker, Vitals & Stock -->
+    <aside class="right-panel">
+
+      <!-- Water Intake Tracker -->
+      <div class="card">
+        <h2 data-i18n="waterTitle">💧 Daily Water Intake</h2>
+        <p class="muted-text" data-i18n="waterGoal">Goal: 8 Glasses (2 Liters)</p>
+        <div class="water-glasses" id="waterGlasses"></div>
+        <div class="water-footer">
+          <span id="waterCountText">0 / 8 Glasses</span>
+          <button id="resetWaterBtn" class="btn btn-small btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Health Vitals Logger -->
+      <div class="card">
+        <h2 data-i18n="vitalsTitle">❤️ Health Vitals Log</h2>
+        <form id="vitalsForm" class="vitals-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>BP (mmHg)</label>
+              <input type="text" id="bpInput" placeholder="120/80" />
+            </div>
+            <div class="form-group">
+              <label>Sugar (mg/dL)</label>
+              <input type="number" id="sugarInput" placeholder="95" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary full-width" data-i18n="logVitalsBtn">Log Vitals</button>
+        </form>
+        <ul id="vitalsHistory" class="vitals-list"></ul>
+      </div>
+
+      <!-- Medicine Inventory / Low Stock -->
+      <div class="card">
+        <h2 data-i18n="inventoryTitle">📦 Medicine Stock</h2>
+        <div id="stockList" class="stock-list"></div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- Alarm Modal Popup -->
+  <div id="alarmModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="alarm-pulse">⏰</div>
+      <h2 id="alarmTitle">Time for your medicine!</h2>
+      <p id="alarmDetails" class="alarm-details">Paracetamol 500mg — 1 Tablet</p>
+      <div class="modal-actions">
+        <button id="alarmTakeBtn" class="btn btn-success">✅ Mark Taken</button>
+        <button id="alarmSnoozeBtn" class="btn btn-outline">💤 Snooze 5m</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
